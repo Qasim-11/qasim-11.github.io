@@ -107,46 +107,135 @@
   );
   counters.forEach((el) => counterObserver.observe(el));
 
-  /* ---------------- GSAP scroll reveals ---------------- */
+  /* ---------------- GSAP scroll reveals + motion layer ---------------- */
+  const CARD_SELECTOR =
+    ".project-card, .timeline-item, .gallery-item, .edu-card, .cert-item, .info-card, .stat";
+  const TILT_SELECTOR =
+    ".project-card, .timeline-card, .gallery-item, .edu-card, .cert-item, .info-card, .stat";
+
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
     if (prefersReducedMotion) {
-      gsap.set(".reveal", { opacity: 1, y: 0 });
+      gsap.set(".reveal", { opacity: 1, y: 0, scale: 1 });
     } else {
-      document.querySelectorAll(".reveal").forEach((el, i) => {
+      const isHeroReveal = (el) => el.closest(".hero-inner") || el.closest(".hero-photo-wrap");
+      const heroEls = Array.from(document.querySelectorAll(".reveal")).filter(isHeroReveal);
+      const scrollEls = Array.from(document.querySelectorAll(".reveal")).filter((el) => !isHeroReveal(el));
+
+      scrollEls.forEach((el) => {
+        const isCard = el.matches(CARD_SELECTOR);
         gsap.fromTo(
           el,
-          { opacity: 0, y: 24 },
+          isCard ? { opacity: 0, y: 28, scale: 0.94 } : { opacity: 0, y: 22 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
-            ease: "power2.out",
-            delay: el.closest(".hero-inner") ? i * 0.08 : 0,
+            scale: 1,
+            duration: isCard ? 0.55 : 0.65,
+            ease: isCard ? "back.out(1.5)" : "power3.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
+              start: "top 90%",
               toggleActions: "play none none none",
             },
           }
         );
       });
 
-      /* Hero orb parallax */
-      document.querySelectorAll("[data-parallax]").forEach((orb) => {
-        const strength = parseFloat(orb.dataset.parallax);
-        gsap.to(orb, {
-          y: () => window.innerHeight * strength,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".hero",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
+      /* Hero entrance timeline: word-split headline + coordinated cascade */
+      const splitWords = (el) => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.innerHTML = "";
+        const spans = [];
+        words.forEach((word, i) => {
+          const outer = document.createElement("span");
+          outer.className = "split-word";
+          const inner = document.createElement("span");
+          inner.textContent = word;
+          outer.appendChild(inner);
+          el.appendChild(outer);
+          spans.push(inner);
+          if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+        return spans;
+      };
+
+      const heroH1 = document.querySelector(".hero h1");
+      const heroWordSpans = heroH1 ? splitWords(heroH1) : [];
+
+      gsap.set(heroWordSpans, { yPercent: 130, rotateX: -55, opacity: 0 });
+      gsap.set(heroEls, { opacity: 0, y: 24 });
+
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTl
+        .to(heroWordSpans, {
+          yPercent: 0,
+          rotateX: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.06,
+          ease: "expo.out",
+        })
+        .to(
+          heroEls,
+          { opacity: 1, y: 0, duration: 0.6, stagger: 0.09 },
+          "-=0.35"
+        );
+    }
+
+    /* ---------------- Magnetic hover: buttons + icon buttons ---------------- */
+    if (!prefersReducedMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll(".btn, .icon-btn").forEach((el) => {
+        el.classList.add("magnetic");
+        const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "elastic.out(1,0.4)" });
+        const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "elastic.out(1,0.4)" });
+
+        el.addEventListener("mousemove", (e) => {
+          const r = el.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.35);
+          yTo((e.clientY - r.top - r.height / 2) * 0.35);
+        });
+        el.addEventListener("mouseleave", () => {
+          xTo(0);
+          yTo(0);
         });
       });
+
+      /* ---------------- Card tilt on hover ---------------- */
+      document.querySelectorAll(TILT_SELECTOR).forEach((card) => {
+        card.classList.add("tilt-target");
+        const rxTo = gsap.quickTo(card, "rotationX", { duration: 0.4, ease: "power3.out" });
+        const ryTo = gsap.quickTo(card, "rotationY", { duration: 0.4, ease: "power3.out" });
+        const yTo = gsap.quickTo(card, "y", { duration: 0.4, ease: "power3.out" });
+
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          rxTo(py * -6);
+          ryTo(px * 6);
+          yTo(-4);
+        });
+        card.addEventListener("mouseleave", () => {
+          rxTo(0);
+          ryTo(0);
+          yTo(0);
+        });
+      });
+
+      /* ---------------- Ambient cursor glow ---------------- */
+      const glow = document.getElementById("cursor-glow");
+      if (glow) {
+        const glowX = gsap.quickTo(glow, "x", { duration: 0.5, ease: "power3.out" });
+        const glowY = gsap.quickTo(glow, "y", { duration: 0.5, ease: "power3.out" });
+        window.addEventListener("mousemove", (e) => {
+          glow.classList.add("is-active");
+          glowX(e.clientX);
+          glowY(e.clientY);
+        });
+        document.addEventListener("mouseleave", () => glow.classList.remove("is-active"));
+      }
     }
   } else {
     // GSAP failed to load (offline/CDN blocked) — ensure content is still visible.
