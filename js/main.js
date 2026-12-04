@@ -161,7 +161,7 @@
         return spans;
       };
 
-      const heroH1 = document.querySelector(".hero h1");
+      const heroH1 = document.querySelector(".hero h1:not([data-scramble])");
       const heroWordSpans = heroH1 ? splitWords(heroH1) : [];
 
       gsap.set(heroWordSpans, { yPercent: 130, rotateX: -55, opacity: 0 });
@@ -223,19 +223,6 @@
           yTo(0);
         });
       });
-
-      /* ---------------- Ambient cursor glow ---------------- */
-      const glow = document.getElementById("cursor-glow");
-      if (glow) {
-        const glowX = gsap.quickTo(glow, "x", { duration: 0.5, ease: "power3.out" });
-        const glowY = gsap.quickTo(glow, "y", { duration: 0.5, ease: "power3.out" });
-        window.addEventListener("mousemove", (e) => {
-          glow.classList.add("is-active");
-          glowX(e.clientX);
-          glowY(e.clientY);
-        });
-        document.addEventListener("mouseleave", () => glow.classList.remove("is-active"));
-      }
     }
   } else {
     // GSAP failed to load (offline/CDN blocked) — ensure content is still visible.

@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Qasim Mahfoodh — AI Engineer &amp; Researcher</title>
 <meta name="description" content="Qasim Mahfoodh — KAUST Academy & Oxford alumnus, AI engineer and researcher. Published research, hackathon-winning projects, and AI education." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='66' font-size='52' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%2352525b' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='9' y='44' font-size='32' font-family='ui-monospace,Consolas,monospace' font-weight='600' fill='%2371717a'%3E%5B%3C/text%3E%3Ctext x='32' y='45' font-size='36' font-family='ui-monospace,Consolas,monospace' font-weight='700' fill='%23ededf0' text-anchor='middle'%3EQ%3C/text%3E%3Ctext x='55' y='44' font-size='32' font-family='ui-monospace,Consolas,monospace' font-weight='600' fill='%2371717a' text-anchor='end'%3E%5D%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css?v=4" />
+<link rel="stylesheet" href="css/ascii.css?v=16" />
 </head>
 <body>
 
@@ -43,8 +44,6 @@
 <!-- ============ Navbar ============ -->
 <header class="navbar" id="navbar">
   <div class="container">
-    <a href="#home" class="brand"><span class="brand-mark"><img src="assets/img/avatar.jpg" alt="" /></span>Qasim Mahfoodh</a>
-
     <nav>
       <ul class="nav-links" id="nav-links">
         <li><a href="#home" class="is-active">Home</a></li>
@@ -52,6 +51,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -69,20 +69,19 @@
 </header>
 
 <!-- ============ Hero ============ -->
-<section class="hero" id="home">
-  <div class="container">
+<section class="hero hero-ascii" id="home">  <div class="container">
     <div class="hero-inner">
       <div class="hero-badge reveal">
         <span class="dot"></span>
-        KAUST Academy &amp; University of Oxford Alumnus
+        AI Researcher at Nexta · Oxford Alumni
       </div>
 
-      <h1 class="reveal">Hi, I'm <span class="gradient-text">Qasim Mahfoodh</span></h1>
-      <p class="hero-role reveal">Aspiring <span class="accent">AI Engineer</span> &amp; Researcher</p>
+      <h1 class="reveal" data-scramble>Hi, I'm <span class="gradient-text">Qasim Mahfoodh</span></h1>
+      <p class="hero-role reveal"><span class="accent">AI Engineer</span> &amp; Researcher</p>
       <p class="lede reveal">
-        Third-year AI student at Imam Abdulrahman Bin Faisal University. I build and ship applied
-        ML systems, publish research, and teach the next wave of AI students — across
-        hackathons, classrooms, and open-source notebooks.
+        I head R&amp;D at Nexta, taking edge computer vision, LLM, and agentic systems from research
+        to production. Top 10 of 9,000+ for KAUST Academy at Oxford, 6-time hackathon winner, and
+        AI undergraduate at IAU with a 4.9/5 GPA.
       </p>
 
       <div class="hero-cta reveal">
@@ -99,25 +98,17 @@
     </div>
 
     <div class="hero-photo-wrap reveal">
-      <div class="hero-photo-frame">
-        <img src="assets/img/hero-portrait.jpg" alt="Qasim Mahfoodh" />
-        <span class="hero-photo-float">KAUST × Oxford</span>
-        <span class="hero-photo-tag"><span class="status-dot"></span>Open to AI roles</span>
-      </div>
+      <figure class="dither-frame">
+        <canvas id="hero-dither" role="img" aria-label="Portrait of Qasim Mahfoodh rendered as a dithered bitmap"></canvas>      </figure>
     </div>
   </div>
-
-  <a href="#about" class="scroll-cue" aria-hidden="true">
-    Scroll
-    <svg><use href="#i-arrow-down"/></svg>
-  </a>
 </section>
 
 <!-- ============ Stats ============ -->
 <div class="container">
   <div class="stats">
     <div class="stat reveal">
-      <div class="stat-num" data-count="4.89" data-decimals="2">0</div>
+      <div class="stat-num" data-count="4.9" data-decimals="1">0</div>
       <div class="stat-label">GPA / 5.0</div>
     </div>
     <div class="stat reveal">
@@ -125,12 +116,12 @@
       <div class="stat-label">Oxford Scholar Selection</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="5">0</span>×</div>
-      <div class="stat-label">Competition Wins</div>
+      <div class="stat-num"><span data-count="6">0</span>×</div>
+      <div class="stat-label">Hackathon Wins</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num"><span data-count="20">0</span>+</div>
-      <div class="stat-label">Certifications</div>
+      <div class="stat-num"><span data-count="4">0</span>×</div>
+      <div class="stat-label">1st Place Finishes</div>
     </div>
     <div class="stat reveal">
       <div class="stat-num"><span data-count="1">0</span></div>
@@ -150,25 +141,23 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>
-          I'm <strong>Qasim Mahfoodh</strong>, a KAUST Academy &amp; University of Oxford alumnus
-          and third-year Artificial Intelligence student at Imam Abdulrahman Bin Faisal University
-          (IAU) in Dammam, Saudi Arabia. I was selected as a <strong>Top 10 Scholar from over
-          9,000 applicants</strong> for the KAUST Academy summer program at Oxford, where I completed
-          advanced coursework in Computer Vision and NLP.
+          I'm <strong>Qasim Mahfoodh</strong>, an <strong>AI Researcher at Nexta</strong>, where I head
+          R&amp;D and turn research into deployed features across our products — from edge computer
+          vision to LLMs and workflow automation. I also propose system architectures, including a
+          research-based redesign to cut token usage.
         </p>
         <p>
-          My work spans <strong>applied research</strong> — including my first published paper on
-          continuous sign language recognition — and <strong>competitive AI engineering</strong>,
-          with five first-place finishes across hackathons and competitions (plus a 3rd-place medal
-          at the national SaudiSkills robotics competition) built around real-time systems, ethical
-          AI tooling, and computer vision. I'm also a <strong>co-founder</strong> of Capsule Tahawul,
-          where I design and teach AI curricula, and I currently serve as a teaching assistant for
-          machine learning courses at both IAU and KAUST Academy.
+          On the research side, I co-authored <strong>TWASEL</strong>, published at
+          <strong>CVPRW 2026</strong>, on multi-stream pose fusion for continuous Arabic sign language
+          recognition. I was selected as a <strong>Top 10 Scholar from 9,000+ applicants</strong> for
+          KAUST Academy at the University of Oxford, where I studied advanced computer vision and NLP.
         </p>
         <p>
-          Outside of coursework, I ship small, playful projects — from an AI debate arena to a
-          webcam-controlled Snake game — because the best way to learn a tool is to build something
-          with it.
+          I like taking a problem all the way from dataset to product, which is how I've won
+          <strong>six hackathons</strong> — four of them in first place — with systems for crash
+          reconstruction, oil-well drilling, trilingual AI glossaries, and speech assistants. I'm an
+          AI undergraduate at IAU (4.9/5 GPA), a teaching assistant for ML, DL, and NLP, and
+          co-founder of the Capsule Tahawul AI education initiative.
         </p>
       </div>
 
@@ -190,15 +179,15 @@
         <div class="info-card">
           <div class="icon"><svg><use href="#i-briefcase"/></svg></div>
           <div>
-            <h4>Currently working on</h4>
-            <p>AI internship at Nexta &amp; Energy Exemplar trainee at KAUST Academy</p>
+            <h4>Currently</h4>
+            <p>AI Researcher at Nexta, heading R&amp;D</p>
           </div>
         </div>
         <div class="info-card">
           <div class="icon"><svg><use href="#i-award"/></svg></div>
           <div>
             <h4>Recognized by</h4>
-            <p>SLB, KFUPM Sparkon, AIExpo, ICAIRE &amp; SaudiSkills for competition-winning AI &amp; robotics systems</p>
+            <p>CVPR workshops, ICAIRE, KFUPM Sparkon, AIExpo, SLB &amp; SaudiSkills</p>
           </div>
         </div>
       </div>
@@ -207,498 +196,364 @@
 </section>
 
 <!-- ============ Experience ============ -->
-<section class="section section-alt" id="experience">
+<section class="section section-alt xp" id="experience">
+  <div class="xp-sea" aria-hidden="true"><canvas id="xp-dolphin"></canvas></div>
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">Experience</div>
       <h2 class="section-title reveal">Where I've worked &amp; taught</h2>
-      <p class="section-sub reveal">From energy-sector AI trainee to co-founding an AI education initiative.</p>
     </div>
 
-    <div class="timeline">
-      <div class="timeline-item is-current reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Artificial Intelligence Intern <span class="badge badge-current">Current</span></span>
-                <span class="timeline-date">Jul 2026 – Present</span>
-              </div>
-              <div class="timeline-org">Nexta · Dammam, Hybrid</div>
-              <p>Engineering &amp; AI intern working on applied AI systems.</p>
-            </div>
-            <div class="timeline-thumb is-logo">
-              <img src="assets/img/nexta-logo.png" alt="Nexta logo" />
-            </div>
-          </div>
+    <ol class="xp-list">
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">01</span>2026.08 → <b>now</b></div>
+        <div class="xp-body">
+          <h3>AI Researcher</h3>
+          <div class="xp-org">Nexta · Hybrid</div>
+          <p>Head R&amp;D, turning research into deployed features across many products. Proposed system architectures, including a research-based redesign to cut token usage.</p>
+          <div class="xp-sub"><span>2026.06 → 2026.08</span>AI Engineer Intern</div>
+          <p>Deployed AI systems across edge computer vision, LLMs, and workflow automation. Built client-facing products and internal tools.</p>
         </div>
-      </div>
-
-      <div class="timeline-item is-current reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Energy Exemplar Trainee <span class="badge badge-current">Current</span></span>
-                <span class="timeline-date">Jul 2026 – Present</span>
-              </div>
-              <div class="timeline-org">KAUST Academy · Jeddah, Hybrid</div>
-              <p>Training program merging AI with energy applications, modelling grid systems with PLEXOS software.</p>
-            </div>
-            <div class="timeline-thumb">
-              <img src="assets/img/kaust-plexos-whiteboard.webp" alt="Working through control-systems and state-space derivations on a whiteboard during the Energy Exemplar program" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/nexta.png" data-kind="logo" role="img" aria-label="Nexta logo"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">02</span>2026.07 → 2026.09</div>
+        <div class="xp-body">
+          <h3>KAUST × Energy Exemplar</h3>
+          <div class="xp-org">KAUST Academy · KAUST</div>
+          <p>Completed PLEXOS Fundamentals training on energy market simulation and power systems modelling, and proposed a project integrating machine learning into an energy systems use case.</p>
         </div>
-      </div>
-
-      <div class="timeline-item is-current reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Co-Founder <span class="badge badge-current">Current</span></span>
-                <span class="timeline-date">Aug 2025 – Present</span>
-              </div>
-              <div class="timeline-org">Capsule Tahawul Initiative (مبادرة كبسولة تحول) · Eastern Province, Hybrid</div>
-              <p>Co-founded an AI education initiative. Design and deliver in-person &amp; remote AI courses, lead the instructional team, and author technical course content — slides, labs, and syllabi.</p>
-            </div>
-            <div class="timeline-thumb">
-              <img src="assets/img/teaching-capsule.jpg" alt="Qasim teaching a Capsule Tahawul AI session" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/kaust-exemplar.png" data-kind="photo" role="img" aria-label="Working through control-systems derivations on a whiteboard during the Energy Exemplar program"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">03</span>2026.04 → <b>now</b></div>
+        <div class="xp-body">
+          <h3>Teaching Assistant</h3>
+          <div class="xp-org">Imam Abdulrahman Bin Faisal University · Dammam</div>
+          <p>Deliver online lectures for the Machine Learning, Deep Learning, and NLP courses, and develop course handbooks and summaries.</p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Teaching Assistant, Machine Learning</span>
-                <span class="timeline-date">Apr 2026 – Jul 2026</span>
-              </div>
-              <div class="timeline-org">Imam Abdulrahman Bin Faisal University · Dammam, Hybrid</div>
-              <p>Delivered online lectures, developed a course handbook, and organized data for APET course accreditation.</p>
-            </div>
-            <div class="timeline-thumb is-logo">
-              <img src="assets/img/iau-logo.png" alt="Imam Abdulrahman Bin Faisal University logo" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/iau.png" data-kind="logo" role="img" aria-label="Imam Abdulrahman Bin Faisal University logo"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">04</span>2026.01</div>
+        <div class="xp-body">
+          <h3>Teaching Assistant</h3>
+          <div class="xp-org">KAUST Academy · KFUPM, Dhahran</div>
+          <p>Facilitated technical AI labs and Q&amp;A sessions, developed assessments, and managed grading for final exams.</p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Teaching Assistant</span>
-                <span class="timeline-date">Jan 2026 · 1 month</span>
-              </div>
-              <div class="timeline-org">KAUST Academy · KFUPM, Dhahran, On-site</div>
-              <p>Facilitated technical AI labs and Q&amp;A sessions, developed assessments, and managed grading for final exams.</p>
-            </div>
-            <div class="timeline-thumb">
-              <img src="assets/img/hero-teaching.jpg" alt="Qasim teaching an AI fundamentals session at KAUST Academy" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/kaust-ta.png" data-kind="photo" role="img" aria-label="Qasim teaching an AI fundamentals session at KAUST Academy"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">05</span>2025.08 → <b>now</b></div>
+        <div class="xp-body">
+          <h3>Co-Founder</h3>
+          <div class="xp-org">Capsule Tahawul (كبسولة تحول) · Hybrid</div>
+          <p>Co-founded the initiative and shaped its direction from the ground up. Deliver in-person &amp; remote AI courses while leading multiple operational teams.</p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">KAUST Academy &amp; Oxford Trainee</span>
-                <span class="timeline-date">Nov 2024 – Sep 2025</span>
-              </div>
-              <div class="timeline-org">KAUST Academy / University of Oxford · Oxford, UK</div>
-              <p>Selected as a <strong>Top 10 Scholar from 9,000+ applicants</strong>. Completed intensive coursework in Advanced Computer Vision and NLP, ranked 6th of all Academy projects (V2N), and implemented peer-reviewed papers from scratch.</p>
-            </div>
-            <div class="timeline-thumb">
-              <img src="assets/img/oxford-ceremony.jpg" alt="Qasim receiving his certificate on stage at Lady Margaret Hall, Oxford" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/capsule.png" data-kind="photo" role="img" aria-label="Qasim teaching a Capsule Tahawul AI session"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">06</span>2024.11 → 2025.09</div>
+        <div class="xp-body">
+          <h3>KAUST Academy × Oxford</h3>
+          <div class="xp-org">University of Oxford · Oxford, UK</div>
+          <p>Selected as a Top 10 Scholar from 9,000+ applicants. Studied advanced computer vision and NLP, and reimplemented research papers from scratch.</p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">Innovation Team Member</span>
-                <span class="timeline-date">Sep 2023 – Sep 2025</span>
-              </div>
-              <div class="timeline-org">IAU AI &amp; Robot Club · Dammam</div>
-              <p>Won two 1st-place club competitions. Team lead on "Alpha-1," directing the project to another competition win.</p>
-            </div>
-            <div class="timeline-thumb">
-              <img src="assets/img/alpha1-expo.webp" alt="Qasim at the Alpha-1 project booth during the AI Projects Expo" />
-            </div>
-          </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/oxford.png" data-kind="photo" role="img" aria-label="Qasim receiving his certificate at Lady Margaret Hall, Oxford"></canvas>
+      </li>
+      <li class="xp-row reveal">
+        <div class="xp-when"><span class="xp-idx">07</span>2024.06 → 2024.08</div>
+        <div class="xp-body">
+          <h3>AI Developer Intern</h3>
+          <div class="xp-org">Wetaan · Remote</div>
+          <p>Built end-to-end ML solutions for clients, from models to dashboards and web apps, including a real-time Saudi real-estate analytics dashboard.</p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-card-body">
-            <div class="timeline-card-text">
-              <div class="timeline-meta">
-                <span class="timeline-role">AI Developer Intern</span>
-                <span class="timeline-date">Jun 2024 – Aug 2024</span>
-              </div>
-              <div class="timeline-org">Wetaan · Remote</div>
-              <p>Built customer segmentation models, a real-estate analytics dashboard, and NLP/drone-programming projects using ClickUp, Dataiku, and Power BI. Led client-facing meetings end-to-end.</p>
-            </div>
-            <div class="timeline-thumb is-logo is-logo-fill">
-              <img src="assets/img/wetaan-logo.png" alt="Wetaan logo" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <canvas class="xp-thumb" data-dither="assets/img/xp/wetaan.png" data-kind="logo" role="img" aria-label="Wetaan logo"></canvas>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ Projects ============ -->
-<section class="section" id="projects">
+<section class="section prj" id="projects">
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">Projects &amp; Research</div>
       <h2 class="section-title reveal">Things I've built &amp; published</h2>
-      <p class="section-sub reveal">Published research, hackathon championships, and open-source tools.</p>
     </div>
 
-    <div class="project-grid">
-      <article class="project-card is-featured reveal">
-        <div class="project-thumb is-doc">
-          <img src="assets/img/twasel-architecture.png" alt="TWASEL model architecture diagram: pose preprocessing, region encoders, gated fusion, Conformer stack, and CTC/gloss decoding" loading="lazy" />
+    <div class="prj-shell reveal">
+      <div class="prj-bar">
+        <span class="prj-path">~/projects</span>
+        <div class="prj-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="is-on" data-filter="all">all</button>
+          <button type="button" data-filter="research">research</button>
+          <button type="button" data-filter="awards">awards</button>
+          <button type="button" data-filter="oss">open-source</button>
         </div>
-        <div class="project-top">
-          <span class="project-tag">Published Research · CVPRW 2026</span>
-          <a class="project-link" href="https://lnkd.in/dq7js-QE" target="_blank" rel="noopener" aria-label="Read paper"><svg><use href="#i-external"/></svg></a>
-        </div>
-        <h3>TWASEL: Adaptive Multi-Stream Pose Fusion for Continuous Sign Language Recognition</h3>
-        <p>My first published research paper. Co-developed a multi-stream Conformer architecture with adaptive fusion of body, hand, and facial pose streams, and built the full training, evaluation, and decoding pipeline for Arabic Sign Language recognition.</p>
-        <div class="project-stack">
-          <span class="chip">Conformer</span>
-          <span class="chip">Pose Estimation</span>
-          <span class="chip">Sign Language</span>
-          <span class="chip">PyTorch</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb is-doc">
-          <img src="assets/img/ethicalstack-winners.png" alt="ICAIRE / UNESCO AI Glossary Challenge winners slide naming Ethical Stack as Track One First Place Winner" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag gold">1st Place · ICAIRE Hackathon</span>
-          <a class="project-link" href="https://lnkd.in/dPSBwgsr" target="_blank" rel="noopener" aria-label="View project"><svg><use href="#i-external"/></svg></a>
-        </div>
-        <h3>Ethical Stack</h3>
-        <p>Turned a trilingual AI glossary into a foundation of tools — an API, an MCP server, and a vector database — powering an Ethical AI Auditor, an LLM-as-a-Judge Arabic benchmark, and a Chrome extension that explains AI terms on any webpage.</p>
-        <div class="project-stack">
-          <span class="chip">MCP</span>
-          <span class="chip">Vector DB</span>
-          <span class="chip">LLM-as-Judge</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb-pair">
-          <div class="thumb-half">
-            <img src="assets/img/sparkon-win.jpg" alt="Team Byters celebrating their Sparkon Hackathon win with a giant winner's cheque" loading="lazy" />
+        <span class="prj-count" aria-live="polite"></span>
+      </div>
+      <div class="prj-grid">
+        <ol class="prj-list">
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">01</span><span class="prj-name">waypoint/</span><span class="prj-res">5th · Farq 26</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/waypoint.png" data-kind="logo" data-trigger="manual" role="img" aria-label="Waypoint logo"></canvas>
+            <h3>Waypoint</h3>
+            <p>A Hermes-powered agent that connects to students' Blackboard, Outlook, Reddit, X, Telegram and more to build adaptive roadmaps, quizzes, and a job-opportunity page. It runs and evaluates student projects in sandboxes and joins group projects as a teammate that splits the work, using Jev to filter and prioritize incoming data.</p>
+            <div class="prj-tags"><span>Hermes Agent</span><span>Sandboxes</span><span>Integrations</span></div>
+            <div class="prj-links"><a href="https://github.com/Ephab/Waypoint/" target="_blank" rel="noopener">github ↗</a></div>
           </div>
-          <div class="thumb-half">
-            <img src="assets/img/sparkon-presenting.jpg" alt="Qasim presenting the Wiper Trips Predictor at Sparkon" loading="lazy" />
+        </li>
+        <li class="prj-item" data-cat="research">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">02</span><span class="prj-name">twasel/</span><span class="prj-res">paper · CVPRW 26</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/twasel.png?v=2" data-kind="ink" data-trigger="manual" role="img" aria-label="TWASEL architecture: region encoders, gated fusion and a Conformer stack"></canvas>
+            <h3>TWASEL: Adaptive Multi-Stream Pose Fusion for Continuous Sign Language Recognition</h3>
+            <p>A model that translates continuous Arabic sign language video into text using a multi-stream Conformer over body, hand, and face pose. Placed 10th in the CVPR 2026 workshop challenge (16.62% WER). I co-developed the model and built the training and evaluation pipeline.</p>
+            <div class="prj-tags"><span>Conformer</span><span>Pose Estimation</span><span>Sign Language</span><span>PyTorch</span></div>
+            <div class="prj-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2026W/MSLR/papers/Al-Azani_TWASEL_at_SignEval_2026_Adaptive_Multi-Stream_Pose_Fusion_for_Continuous_CVPRW_2026_paper.pdf" target="_blank" rel="noopener">paper ↗</a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7467130361978941440/" target="_blank" rel="noopener">post ↗</a>
+            </div>
           </div>
-        </div>
-        <div class="project-top">
-          <span class="project-tag gold">1st Place · Sparkon Hackathon</span>
-          <a class="project-link" href="https://github.com/Rashed-Alkhathlan/wiper-trips-predictor" target="_blank" rel="noopener" aria-label="View on GitHub"><svg><use href="#i-github"/></svg></a>
-        </div>
-        <h3>Wiper Trips Predictor</h3>
-        <p>A real-time hybrid ML + agent-based monitoring system for oil well drilling at KFUPM. Framed low-quality labels as a Positive-Unlabeled learning problem — later recognized by SLB.</p>
-        <div class="project-stack">
-          <span class="chip">PU Learning</span>
-          <span class="chip">Real-time Systems</span>
-          <span class="chip">Agents</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb-pair">
-          <div class="thumb-half">
-            <img src="assets/img/alpha1-win.jpg" alt="Alpha-1 team receiving their 1st place award on stage at AIExpo" loading="lazy" />
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">03</span><span class="prj-name">ai-glossary-toolkit/</span><span class="prj-res">1st · ICAIRE</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/glossary.png" data-kind="photo" data-trigger="manual" role="img" aria-label="ICAIRE AI Glossary Challenge winners slide"></canvas>
+            <h3>AI Glossary Toolkit</h3>
+            <p>Turns ICAIRE's trilingual AI glossary into a searchable toolkit with semantic search, AI-term detection, and an ethical risk auditor for research papers. Served via a FastAPI backend, MCP server, CLI, SDKs, and a web dashboard.</p>
+            <div class="prj-tags"><span>Semantic Search</span><span>FastAPI</span><span>MCP</span></div>
+            <div class="prj-links">
+              <a href="https://github.com/Qasim-11/AI-Glossary-Challenge-by-ICAIRE" target="_blank" rel="noopener">github ↗</a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7462361428604350464/" target="_blank" rel="noopener">post ↗</a>
+            </div>
           </div>
-          <div class="thumb-half">
-            <img src="assets/img/alpha1-presenting.jpg" alt="Qasim presenting the Alpha-1 accident-simulation model to judges at AIExpo" loading="lazy" />
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">04</span><span class="prj-name">wiper-trip-predictor/</span><span class="prj-res">1st · Sparkon</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/wiper.jpg" data-kind="photo" data-trigger="manual" role="img" aria-label="Qasim presenting the Wiper Trip Predictor at Sparkon"></canvas>
+            <h3>Wiper Trip Predictor: Real-Time Drilling Advisory</h3>
+            <p>Predicts when an oil well will need a costly wiper trip and helps drillers prevent it. A gradient-boosted trees and Isolation Forest ensemble scores live sensor data, trained on labels mined from 163 drilling reports, while an agent monitors the stream and proposes actions. Later recognized by SLB.</p>
+            <div class="prj-tags"><span>Gradient Boosting</span><span>Isolation Forest</span><span>Agents</span></div>
+            <div class="prj-links">
+              <a href="https://github.com/Rashed-Alkhathlan/wiper-trips-predictor" target="_blank" rel="noopener">github ↗</a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7454645206601195520/" target="_blank" rel="noopener">post ↗</a>
+            </div>
           </div>
-        </div>
-        <div class="project-top">
-          <span class="project-tag gold">1st Place · AIExpo 2025</span>
-        </div>
-        <h3>Alpha-1</h3>
-        <p>A hybrid CNN-Transformer model that simulates vehicle accidents from image and text data, integrated with a physics engine for physically realistic outcomes.</p>
-        <div class="project-stack">
-          <span class="chip">CNN-Transformer</span>
-          <span class="chip">Physics Engine</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb">
-          <img src="assets/img/v2n-poster.jpg" alt="Qasim and a teammate at the V2N poster session at KAUST Academy" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag">6th Place · KAUST Academy 2025</span>
-        </div>
-        <h3>V2N: Video-to-Notebook</h3>
-        <p>A deep learning system that turns educational YouTube videos into interactive Jupyter notebooks — keyframe + transcript extraction feeding a VLM/LLM pipeline, evaluated with an LLM-as-a-Judge. Built with Mohammed Alsaif, Sheikha Shaheen, Wajd Alhuzaym &amp; Feras Alsadeq, supervised by Dr. Salman Khan.</p>
-        <div class="project-stack">
-          <span class="chip">VLM</span>
-          <span class="chip">ASR</span>
-          <span class="chip">LLM-as-Judge</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb">
-          <img src="assets/img/saudiskills-award.jpg" alt="Qasim's team receiving their 3rd place medal at the SaudiSkills national robotics competition" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag gold">3rd Place · SaudiSkills</span>
-        </div>
-        <h3>SaudiSkills National Robotics Competition</h3>
-        <p>Designed and coded a wheeled robotic arm end-to-end — live CAD/3D design alongside embedded programming — under national competition time pressure, placing 3rd nationally.</p>
-        <div class="project-stack">
-          <span class="chip">Robotics</span>
-          <span class="chip">CAD / 3D Design</span>
-          <span class="chip">Embedded</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb">
-          <img src="assets/img/daliluk-win.jpg" alt="Daliluk team receiving their 1st place award at AI Projects Expo" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag gold">1st Place · AIExpo 2024</span>
-        </div>
-        <h3>Daliluk</h3>
-        <p>An end-to-end speech-to-speech assistant. Led the model pipeline and engineered data integration across fragmented sources while managing the technical team's workflow.</p>
-        <div class="project-stack">
-          <span class="chip">Speech-to-Speech</span>
-          <span class="chip">Team Lead</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb is-doc">
-          <img src="assets/img/research-tutorials-rnn.png" alt="Architecture diagram of a deep bidirectional recurrent network over spectrogram frames, from one of the paper implementations" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag">Open Source · 30★</span>
-          <a class="project-link" href="https://github.com/AnasKAN/Tutorials" target="_blank" rel="noopener" aria-label="View on GitHub"><svg><use href="#i-github"/></svg></a>
-        </div>
-        <h3>Research Tutorials</h3>
-        <p>Partnered with a researcher to implement state-of-the-art deep learning papers from scratch. 10+ open-source Colab notebooks for the AI community.</p>
-        <div class="project-stack">
-          <span class="chip">Google Colab</span>
-          <span class="chip">From-scratch</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb">
-          <img src="assets/img/debatearena-screenshot.webp" alt="DebateArena interface showing two AI personas debating side by side with generated audio players" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag">Open Source</span>
-          <a class="project-link" href="https://github.com/Qasim-11/DebateArena" target="_blank" rel="noopener" aria-label="View on GitHub"><svg><use href="#i-github"/></svg></a>
-        </div>
-        <h3>DebateArena</h3>
-        <p>An AI-vs-AI debate app: pick two personas, steer the argument mid-flight, and hear each turn spoken back with generated audio.</p>
-        <div class="project-stack">
-          <span class="chip">LLM</span>
-          <span class="chip">Text-to-Speech</span>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <div class="project-thumb">
-          <img src="assets/img/snake-game.png" alt="Hand-controlled Snake game running live, with MediaPipe hand landmarks tracked on the webcam feed" loading="lazy" />
-        </div>
-        <div class="project-top">
-          <span class="project-tag">Open Source</span>
-          <a class="project-link" href="https://github.com/Qasim-11/vision-based-snake-game" target="_blank" rel="noopener" aria-label="View on GitHub"><svg><use href="#i-github"/></svg></a>
-        </div>
-        <h3>Hand-Controlled Snake</h3>
-        <p>A webcam-controlled Snake game — MediaPipe hand landmarks drive the snake in real time, no keyboard involved.</p>
-        <div class="project-stack">
-          <span class="chip">MediaPipe</span>
-          <span class="chip">OpenCV</span>
-        </div>
-      </article>
-
-      <div class="project-pair-stack reveal">
-        <article class="project-card is-compact">
-          <div class="project-top">
-            <span class="project-tag">Open Source</span>
-            <a class="project-link" href="https://github.com/Qasim-11/Real-Estate-Analytics-System" target="_blank" rel="noopener" aria-label="View on GitHub"><svg><use href="#i-github"/></svg></a>
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">05</span><span class="prj-name">alpha-1/</span><span class="prj-res">1st · AIExpo 25</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/alpha1.png" data-kind="photo" data-trigger="manual" role="img" aria-label="Qasim presenting Alpha-1 to judges at AIExpo"></canvas>
+            <h3>Alpha-1</h3>
+            <p>Reconstructs car accidents for Najm from scene photos and both drivers' accounts. A CNN-Transformer model predicts each car's controls and a physics engine simulates the crash. Trained on a bilingual dataset we built from ~100 staged crashes in BeamNG.drive.</p>
+            <div class="prj-tags"><span>CNN-Transformer</span><span>Physics Simulation</span><span>BeamNG</span></div>
+            <div class="prj-links"><a href="https://github.com/Qasim-11/car-accidents-simulator" target="_blank" rel="noopener">github ↗</a></div>
           </div>
-          <h3>Saudi Real-Estate Dashboard</h3>
-          <p>Scraped Saudi property listings end-to-end and turned them into a BI dashboard tracking price-per-square-metre trends across cities and districts.</p>
-        </article>
-
-        <article class="project-card is-compact">
-          <div class="project-top">
-            <span class="project-tag">Open Source</span>
-            <a class="project-link" href="https://huggingface.co/Qasim-ai" target="_blank" rel="noopener" aria-label="View on Hugging Face"><svg><use href="#i-huggingface"/></svg></a>
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">06</span><span class="prj-name">daliluk/</span><span class="prj-res">1st · AIExpo 24</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/daliluk.jpg" data-kind="photo" data-trigger="manual" role="img" aria-label="Daliluk team receiving first place at AIExpo"></canvas>
+            <h3>Daliluk</h3>
+            <p>A speech-to-speech assistant on a wall-mounted iPad at IAU that answers visitors' questions out loud — where an office is, which programs the college offers. I scraped the university website and email announcements into a single knowledge base and built the RAG system that answers from it.</p>
+            <div class="prj-tags"><span>Speech-to-Speech</span><span>RAG</span></div>
           </div>
-          <h3>arabic-ad-detector</h3>
-          <p>A 0.1B-parameter Arabic text classifier that flags advertising content in social posts, trained and published as an open model on Hugging Face.</p>
-        </article>
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">07</span><span class="prj-name">v2n/</span><span class="prj-res">6th · KAUST 25</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/v2n.png?v=2" data-kind="photo" data-trigger="manual" role="img" aria-label="Qasim at the V2N poster session"></canvas>
+            <h3>V2N: Video-to-Notebook</h3>
+            <p>Turns educational YouTube videos into interactive Jupyter notebooks with quizzes. Whisper transcribes the speech, a small VLM describes only the detected keyframes, and an LLM organizes both into topic-by-topic notebook sections. Built with Mohammed Alsaif, Sheikha Shaheen, Wajd Alhuzaym &amp; Feras Alsadeq, supervised by Dr. Salman Khan.</p>
+            <div class="prj-tags"><span>Whisper</span><span>VLM</span><span>LLM</span></div>
+            <div class="prj-links"><a href="https://github.com/BinAl-Sadiq/KAUST-25-AI-SP-Models/" target="_blank" rel="noopener">github ↗</a></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">08</span><span class="prj-name">saudiskills-robotics/</span><span class="prj-res">3rd · national</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/saudiskills.jpg" data-kind="photo" data-trigger="manual" role="img" aria-label="Qasim being congratulated on stage at SaudiSkills"></canvas>
+            <h3>SaudiSkills National Robotics Competition</h3>
+            <p>Designed and coded a wheeled robotic arm end-to-end — live CAD/3D design alongside embedded programming — under national competition time pressure, placing 3rd nationally.</p>
+            <div class="prj-tags"><span>Robotics</span><span>CAD / 3D Design</span><span>Embedded</span></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="awards">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">09</span><span class="prj-name">iau-programathon/</span><span class="prj-res">1st · IAU</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/programathon.jpg" data-kind="photo" data-trigger="manual" role="img" aria-label="Qasim's team holding the first-place cheque at the IAU Programathon"></canvas>
+            <h3>IAU Programathon</h3>
+            <p>First place at the IAU Programathon, Imam Abdulrahman Bin Faisal University's programming competition.</p>
+            <div class="prj-tags"><span>Competitive Programming</span><span>Team</span></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="oss research">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">10</span><span class="prj-name">research-tutorials/</span><span class="prj-res">oss · 30★</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/tutorials.png" data-kind="ink" data-trigger="manual" role="img" aria-label="Deep bidirectional RNN diagram from one of the paper implementations"></canvas>
+            <h3>Research Tutorials</h3>
+            <p>Partnered with a researcher to implement state-of-the-art deep learning papers from scratch. 10+ open-source Colab notebooks for the AI community.</p>
+            <div class="prj-tags"><span>Google Colab</span><span>From-scratch</span></div>
+            <div class="prj-links"><a href="https://github.com/AnasKAN/Tutorials" target="_blank" rel="noopener">github ↗</a></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="oss">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">11</span><span class="prj-name">arabic-ad-detector/</span><span class="prj-res">oss · model</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-kind="text" data-text="AD DETECT" data-trigger="manual" role="img" aria-label="arabic-ad-detector"></canvas>
+            <h3>arabic-ad-detector</h3>
+            <p>A 0.1B-parameter Arabic text classifier that flags advertising content in social posts, trained and published as an open model on Hugging Face.</p>
+            <div class="prj-tags"><span>NLP</span><span>Classification</span><span>Hugging Face</span></div>
+            <div class="prj-links"><a href="https://huggingface.co/Qasim-ai" target="_blank" rel="noopener">huggingface ↗</a></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="oss">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">12</span><span class="prj-name">debate-arena/</span><span class="prj-res">oss</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/debatearena.jpg" data-kind="photo" data-trigger="manual" role="img" aria-label="DebateArena interface with two AI personas debating"></canvas>
+            <h3>DebateArena</h3>
+            <p>An AI-vs-AI debate app: pick two personas, steer the argument mid-flight, and hear each turn spoken back with generated audio.</p>
+            <div class="prj-tags"><span>LLM</span><span>Text-to-Speech</span></div>
+            <div class="prj-links"><a href="https://github.com/Qasim-11/DebateArena" target="_blank" rel="noopener">github ↗</a></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="oss">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">13</span><span class="prj-name">hand-snake/</span><span class="prj-res">oss</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-dither="assets/img/prj/snake.png" data-kind="photo" data-trigger="manual" role="img" aria-label="Snake game controlled by hand landmarks on a webcam feed"></canvas>
+            <h3>Hand-Controlled Snake</h3>
+            <p>A webcam-controlled Snake game — MediaPipe hand landmarks drive the snake in real time, no keyboard involved.</p>
+            <div class="prj-tags"><span>MediaPipe</span><span>OpenCV</span></div>
+            <div class="prj-links"><a href="https://github.com/Qasim-11/vision-based-snake-game" target="_blank" rel="noopener">github ↗</a></div>
+          </div>
+        </li>
+        <li class="prj-item" data-cat="oss">
+          <button class="prj-row" type="button" aria-expanded="false">
+            <span class="prj-idx">14</span><span class="prj-name">saudi-real-estate/</span><span class="prj-res">oss · wetaan</span>
+          </button>
+          <div class="prj-detail">
+            <canvas class="prj-img" data-kind="text" data-text="REAL ESTATE" data-trigger="manual" role="img" aria-label="Saudi Real-Estate Dashboard"></canvas>
+            <h3>Saudi Real-Estate Dashboard</h3>
+            <p>A real-time dashboard of the Saudi property market, fed by custom scrapers across multiple listing sources. Built at Wetaan.</p>
+            <div class="prj-tags"><span>Scraping</span><span>Dashboards</span></div>
+            <div class="prj-links"><a href="https://github.com/Qasim-11/Real-Estate-Analytics-System" target="_blank" rel="noopener">github ↗</a></div>
+          </div>
+        </li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ Moments / Gallery ============ -->
-<section class="section section-alt" id="moments">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Beyond the Code</div>
-      <h2 class="section-title reveal">Moments along the way</h2>
-      <p class="section-sub reveal">Classrooms, hackathons, and the people who made them worth it.</p>
-    </div>
-
-    <div class="gallery-grid">
-      <figure class="gallery-item row-span-2 reveal">
-        <img src="assets/img/oxford-ceremony.jpg" alt="Qasim receiving his certificate on stage at Lady Margaret Hall, Oxford" loading="lazy" />
-        <figcaption class="gallery-caption">Certificate ceremony, Lady Margaret Hall, Oxford</figcaption>
-      </figure>
-      <figure class="gallery-item span-2 reveal">
-        <img src="assets/img/oxford-cohort.jpg" alt="Qasim with fellow scholars and a dignitary at Oxford" loading="lazy" />
-        <figcaption class="gallery-caption">With fellow scholars at Oxford</figcaption>
-      </figure>
-      <figure class="gallery-item span-2 reveal">
-        <img src="assets/img/kaust-ceremony.jpg" alt="A large outdoor KAUST Academy ceremony with hundreds of students" loading="lazy" />
-        <figcaption class="gallery-caption">KAUST Academy ceremony</figcaption>
-      </figure>
-      <figure class="gallery-item reveal">
-        <img src="assets/img/slb-recognition.jpg" alt="Qasim being recognized by SLB with a certificate" loading="lazy" />
-        <figcaption class="gallery-caption">Recognized by SLB</figcaption>
-      </figure>
-      <figure class="gallery-item reveal">
-        <img src="assets/img/saudiskills-prince.jpg" alt="Qasim being congratulated by a dignitary at SaudiSkills" loading="lazy" />
-        <figcaption class="gallery-caption">SaudiSkills, 3rd place</figcaption>
-      </figure>
-      <figure class="gallery-item row-span-2 reveal">
-        <img src="assets/img/saudiskills-praying.jpg" alt="Qasim anxiously watching his robot perform at SaudiSkills" loading="lazy" />
-        <figcaption class="gallery-caption">Hoping the robot cooperates</figcaption>
-      </figure>
-      <figure class="gallery-item reveal">
-        <img src="assets/img/saudiskills-cad.jpg" alt="Qasim doing live CAD and code work on his robot at SaudiSkills" loading="lazy" />
-        <figcaption class="gallery-caption">Last-minute CAD &amp; code</figcaption>
-      </figure>
-      <figure class="gallery-item reveal">
-        <img src="assets/img/programathon-win.jpg" alt="Qasim's team holding a first-place winning cheque at the IAU Programathon" loading="lazy" />
-        <figcaption class="gallery-caption">1st place, IAU Programathon</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Education & Certifications ============ -->
-<section class="section section-alt" id="education">
+<!-- ============ Education ============ -->
+<section class="section section-alt edu" id="education">
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">Education</div>
       <h2 class="section-title reveal">Academic background</h2>
     </div>
 
-    <div class="edu-grid">
-      <div class="edu-card reveal">
-        <div class="icon"><svg><use href="#i-cap"/></svg></div>
-        <h3>B.S. in Artificial Intelligence</h3>
-        <div class="org">Imam Abdulrahman Bin Faisal University</div>
-        <div class="date">Aug 2023 – May 2027 (expected)</div>
-        <p>Excellent academic standing. Coursework spans machine learning, robotics, discrete mathematics, software engineering, and database design.</p>
-        <div class="gpa-pill">4.89 <span>/ 5.0 GPA</span></div>
-      </div>
+    <figure class="edu-fig reveal">
+      <canvas id="edu-ascii" role="img" aria-label="ASCII portrait: Qasim receiving his certificate at Lady Margaret Hall, University of Oxford, between two faculty members"></canvas>
+    </figure>
 
-      <div class="edu-card reveal">
-        <div class="icon"><svg><use href="#i-award"/></svg></div>
-        <h3>Advanced Computer Vision &amp; NLP</h3>
-        <div class="org">University of Oxford</div>
-        <div class="date">Jul 2025 – Aug 2025</div>
-        <p>Selected as a Top 10 Scholar from 9,000+ applicants for the KAUST Academy summer placement at Oxford. Earned CV and NLP certificates.</p>
-      </div>
-
-      <div class="edu-card reveal">
-        <div class="icon"><svg><use href="#i-cpu"/></svg></div>
-        <h3>Artificial Intelligence Training</h3>
-        <div class="org">KAUST Academy</div>
-        <div class="date">Nov 2024 – Aug 2025</div>
-        <p>Multi-stage program from Intro to Advanced AI, culminating in the Oxford placement and the V2N project (6th place, 2025 batch).</p>
-      </div>
-    </div>
-
-    <div class="certs-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom:4px">Certifications</div>
-        <h3 style="font-family:var(--font-heading);font-size:20px">20 licenses &amp; certifications</h3>
-      </div>
-      <button class="btn btn-ghost btn-sm" id="certs-toggle">Show all 20</button>
-    </div>
-
-    <div class="certs-proof">
-      <figure class="proof-card reveal">
-        <img src="assets/img/cert-oxford-nlp.jpg" alt="Qasim's Lady Margaret Hall, Oxford Advanced AI &amp; NLP certificate" loading="lazy" />
-        <figcaption class="proof-caption">Oxford Advanced NLP — Lady Margaret Hall certificate</figcaption>
+    <div class="edu-wrap">
+      <figure class="edu-cap reveal">
+        <canvas id="edu-cap-ascii" role="img" aria-label="3D shaded ASCII graduation cap: B.S. AI, IAU 2027, GPA 4.9 out of 5"></canvas>
+        <figcaption class="edu-cap-meta">
+          <span>B.S. AI · IAU 2027</span>
+          <span>GPA 4.9 / 5</span>
+        </figcaption>
       </figure>
-      <figure class="proof-card reveal">
-        <img src="assets/img/cert-iau-appreciation.jpg" alt="Qasim's IAU Certificate of Appreciation for guest speaking" loading="lazy" />
-        <figcaption class="proof-caption">Certificate of Appreciation — IAU Guest Speaker</figcaption>
-      </figure>
-    </div>
 
-    <div class="certs-grid">
-      <div class="cert-item reveal"><h4>Oxford Advanced NLP</h4><span>University of Oxford · Sep 2025</span></div>
-      <div class="cert-item reveal"><h4>Oxford Advanced Computer Vision</h4><span>University of Oxford · Aug 2025</span></div>
-      <div class="cert-item reveal"><h4>KAUST Academy Summer Program</h4><span>KAUST Academy · Sep 2025</span></div>
-      <div class="cert-item reveal"><h4>KAUST Academy Advanced AI</h4><span>KAUST Academy · Feb 2025</span></div>
-      <div class="cert-item reveal"><h4>Unsupervised Machine Learning</h4><span>IBM · Mar 2025</span></div>
-      <div class="cert-item reveal"><h4>Deep Learning Specialization</h4><span>DeepLearning.AI · Jan 2025</span></div>
-      <div class="cert-item reveal"><h4>Sequence Models</h4><span>DeepLearning.AI · Jan 2025</span></div>
-      <div class="cert-item reveal"><h4>Microsoft Azure AI Fundamentals</h4><span>Microsoft · Oct 2024</span></div>
+      <div class="edu-main">
+        <ol class="edu-list">
+          <li class="edu-row reveal">
+            <span class="edu-dir">iau/</span>
+            <div class="edu-body">
+              <h3>B.S. Artificial Intelligence</h3>
+              <div class="edu-org">Imam Abdulrahman Bin Faisal University · Dammam</div>
+              <p>Coursework spans machine learning, robotics, discrete mathematics, software engineering, and database design.</p>
+            </div>
+            <span class="edu-when">2023 → 2027</span>
+          </li>
+          <li class="edu-row reveal">
+            <span class="edu-dir">kaust/</span>
+            <div class="edu-body">
+              <h3>Artificial Intelligence Program</h3>
+              <div class="edu-org">KAUST Academy</div>
+              <p>Multi-stage program from Intro to Advanced AI, leading to the Oxford placement and the V2N project (6th place, 2025 batch).</p>
+            </div>
+            <span class="edu-when">2024 → 2025</span>
+          </li>
+          <li class="edu-row reveal">
+            <span class="edu-dir">oxford/</span>
+            <div class="edu-body">
+              <h3>Advanced Computer Vision &amp; NLP</h3>
+              <div class="edu-org">University of Oxford · Lady Margaret Hall</div>
+              <p>Selected as a Top 10 Scholar from 9,000+ applicants for the KAUST Academy placement at Oxford. Earned the CV and NLP certificates.</p>
+            </div>
+            <span class="edu-when">2025</span>
+          </li>
+        </ol>
 
-      <div class="certs-hidden" id="certs-hidden">
-        <div class="cert-item reveal"><h4>Convolutional Neural Networks</h4><span>DeepLearning.AI · Aug 2024</span></div>
-        <div class="cert-item reveal"><h4>Structuring ML Projects</h4><span>DeepLearning.AI · Aug 2024</span></div>
-        <div class="cert-item reveal"><h4>Improving Deep Neural Networks</h4><span>DeepLearning.AI · Jul 2024</span></div>
-        <div class="cert-item reveal"><h4>Neural Networks and Deep Learning</h4><span>DeepLearning.AI · Jul 2024</span></div>
-        <div class="cert-item reveal"><h4>KAUST Academy Intro in AI</h4><span>KAUST Academy · Jan 2025</span></div>
-        <div class="cert-item reveal"><h4>Advanced Artificial Intelligence</h4><span>KAUST Academy · Feb 2024</span></div>
-        <div class="cert-item reveal"><h4>Introduction to Artificial Intelligence</h4><span>KAUST Academy · Jan 2024</span></div>
-        <div class="cert-item reveal"><h4>Mathematics for ML &amp; Data Science</h4><span>DeepLearning.AI · Apr 2024</span></div>
-        <div class="cert-item reveal"><h4>Probability &amp; Statistics for ML</h4><span>DeepLearning.AI · Apr 2024</span></div>
-        <div class="cert-item reveal"><h4>Calculus for ML &amp; Data Science</h4><span>DeepLearning.AI · Feb 2024</span></div>
-        <div class="cert-item reveal"><h4>Linear Algebra for ML &amp; Data Science</h4><span>DeepLearning.AI · Jan 2024</span></div>
-        <div class="cert-item reveal"><h4>Introduction to Programming Using Python</h4><span>Mimo · Sep 2022</span></div>
+        <div class="edu-certs">
+          <button class="edu-certs-toggle" type="button" aria-expanded="false" aria-controls="edu-certs-list">
+            <span class="edu-dir">certs/</span><span class="edu-certs-n">20 files</span><span class="edu-certs-cta">[ show ]</span>
+          </button>
+          <ul class="edu-certs-list" id="edu-certs-list" hidden>
+            <li><span class="c-date">2025.09</span><span class="c-name">Oxford Advanced NLP</span><span class="c-org">University of Oxford</span></li>
+            <li><span class="c-date">2025.09</span><span class="c-name">KAUST Academy Summer Program</span><span class="c-org">KAUST Academy</span></li>
+            <li><span class="c-date">2025.08</span><span class="c-name">Oxford Advanced Computer Vision</span><span class="c-org">University of Oxford</span></li>
+            <li><span class="c-date">2025.03</span><span class="c-name">Unsupervised Machine Learning</span><span class="c-org">IBM</span></li>
+            <li><span class="c-date">2025.02</span><span class="c-name">KAUST Academy Advanced AI</span><span class="c-org">KAUST Academy</span></li>
+            <li><span class="c-date">2025.01</span><span class="c-name">Deep Learning Specialization</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2025.01</span><span class="c-name">Sequence Models</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2025.01</span><span class="c-name">KAUST Academy Intro in AI</span><span class="c-org">KAUST Academy</span></li>
+            <li><span class="c-date">2024.10</span><span class="c-name">Microsoft Azure AI Fundamentals</span><span class="c-org">Microsoft</span></li>
+            <li><span class="c-date">2024.08</span><span class="c-name">Convolutional Neural Networks</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.08</span><span class="c-name">Structuring ML Projects</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.07</span><span class="c-name">Improving Deep Neural Networks</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.07</span><span class="c-name">Neural Networks and Deep Learning</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.04</span><span class="c-name">Mathematics for ML &amp; Data Science</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.04</span><span class="c-name">Probability &amp; Statistics for ML</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.02</span><span class="c-name">Calculus for ML &amp; Data Science</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.02</span><span class="c-name">Advanced Artificial Intelligence</span><span class="c-org">KAUST Academy</span></li>
+            <li><span class="c-date">2024.01</span><span class="c-name">Linear Algebra for ML &amp; Data Science</span><span class="c-org">DeepLearning.AI</span></li>
+            <li><span class="c-date">2024.01</span><span class="c-name">Introduction to Artificial Intelligence</span><span class="c-org">KAUST Academy</span></li>
+            <li><span class="c-date">2022.09</span><span class="c-name">Introduction to Programming Using Python</span><span class="c-org">Mimo</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -714,44 +569,37 @@
 
     <div class="skills-groups">
       <div class="skill-group reveal">
-        <h3><svg width="16" height="16"><use href="#i-layers"/></svg> Deep Learning &amp; Research</h3>
+        <h3><svg width="16" height="16"><use href="#i-layers"/></svg> AI / ML</h3>
         <div class="skill-tags">
-          <span class="skill-tag">Deep Learning</span>
           <span class="skill-tag">Computer Vision</span>
           <span class="skill-tag">NLP</span>
-          <span class="skill-tag">CNNs</span>
-          <span class="skill-tag">Sequence Models</span>
-          <span class="skill-tag">RNN / LSTM</span>
-          <span class="skill-tag">Attention Mechanisms</span>
           <span class="skill-tag">LLMs</span>
-          <span class="skill-tag">Unsupervised Learning</span>
-          <span class="skill-tag">Speech Recognition</span>
+          <span class="skill-tag">Speech</span>
+          <span class="skill-tag">Transformers</span>
+          <span class="skill-tag">Model Quantization</span>
+          <span class="skill-tag">Edge Deployment</span>
+          <span class="skill-tag">Model Development</span>
+          <span class="skill-tag">Agent Orchestration</span>
+          <span class="skill-tag">RAG Systems</span>
         </div>
       </div>
-
       <div class="skill-group reveal">
-        <h3><svg width="16" height="16"><use href="#i-cpu"/></svg> Foundations &amp; Tools</h3>
+        <h3><svg width="16" height="16"><use href="#i-wrench"/></svg> Tools &amp; Frameworks</h3>
         <div class="skill-tags">
           <span class="skill-tag">Python</span>
-          <span class="skill-tag">Linear Algebra</span>
-          <span class="skill-tag">Calculus</span>
-          <span class="skill-tag">Probability &amp; Statistics</span>
-          <span class="skill-tag">Robotics</span>
-          <span class="skill-tag">Data Science</span>
-          <span class="skill-tag">Microsoft Azure AI</span>
-        </div>
-      </div>
-
-      <div class="skill-group reveal">
-        <h3><svg width="16" height="16"><use href="#i-wrench"/></svg> Applied &amp; Product</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Data Pipelines &amp; Scraping</span>
-          <span class="skill-tag">Dataiku</span>
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">ClickUp</span>
-          <span class="skill-tag">Front-end Web Dev</span>
-          <span class="skill-tag">Drone Programming</span>
-          <span class="skill-tag">PLEXOS</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Hugging Face</span>
+          <span class="skill-tag">LangChain &amp; LangGraph</span>
+          <span class="skill-tag">Hermes Agent</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">YOLO</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Git</span>
         </div>
       </div>
     </div>
@@ -759,20 +607,23 @@
 </section>
 
 <!-- ============ Contact ============ -->
-<section class="section" id="contact">
+<section class="section contact" id="contact">
   <div class="container">
-    <div class="contact-card reveal">
-      <div class="eyebrow" style="justify-content:center">Contact</div>
-      <h2>Let's build something together</h2>
-      <p>Open to AI engineering roles, research collaborations, and interesting problems worth solving. I usually reply within a day.</p>
-      <div class="contact-actions">
-        <a href="mailto:mmahfood2020@gmail.com" class="btn btn-primary"><svg width="16" height="16"><use href="#i-mail"/></svg> mmahfood2020@gmail.com</a>
-      </div>
-      <div class="contact-socials">
-        <a class="icon-btn" href="https://github.com/Qasim-11" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/qasim-mahfoodh" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
-        <a class="icon-btn" href="https://huggingface.co/Qasim-ai" target="_blank" rel="noopener" aria-label="Hugging Face"><svg><use href="#i-huggingface"/></svg></a>
-      </div>
+    <div class="contact-text">
+      <div class="eyebrow">Contact</div>
+      <h2 class="contact-title reveal">Let's build something together</h2>
+      <p class="reveal">Open to AI engineering roles, research collaborations, and interesting problems worth solving. I usually reply within a day.</p>
+    </div>
+
+    <figure class="touch reveal">
+      <canvas id="touch" role="img" aria-label="A hand made of dots reaches toward a human hand until their fingertips touch"></canvas>
+      <a class="touch-mail" href="mailto:mmahfood2020@gmail.com" aria-label="Email mmahfood2020@gmail.com"><span class="touch-mail-text">mmahfood2020@gmail.com</span></a>
+    </figure>
+
+    <div class="contact-links reveal">
+      <a href="https://github.com/Qasim-11" target="_blank" rel="noopener">github ↗</a>
+      <a href="https://www.linkedin.com/in/qasim-mahfoodh" target="_blank" rel="noopener">linkedin ↗</a>
+      <a href="https://huggingface.co/Qasim-ai" target="_blank" rel="noopener">huggingface ↗</a>
     </div>
   </div>
 </section>
@@ -784,10 +635,15 @@
   </div>
 </footer>
 
-<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/ascii-hero.js?v=5"></script>
+<script src="js/dither-thumbs.js?v=4"></script>
+<script src="js/ascii-dolphin.js?v=6"></script>
+<script src="js/projects.js?v=2"></script>
+<script src="js/edu.js?v=9"></script>
+<script src="js/edu-cap.js?v=3"></script>
+<script src="js/touch.js?v=5"></script>
 </body>
 </html>

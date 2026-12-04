@@ -12,9 +12,9 @@
   --text-muted: #9a9aa2;
   --text-faint: #63636b;
 
-  --accent: #6ee7b7;
-  --accent-dim: #34d399;
-  --success: #6ee7b7;
+  --accent: #fafafa;
+  --accent-dim: #a1a1aa;
+  --success: #fafafa;
   --gold: #d4d4d8;
 
   --ring: var(--accent);
@@ -53,9 +53,9 @@
   --text-muted: #52525b;
   --text-faint: #71717a;
 
-  --accent: #059669;
-  --accent-dim: #047857;
-  --success: #059669;
+  --accent: #0a0a0a;
+  --accent-dim: #52525b;
+  --success: #0a0a0a;
   --gold: #3f3f46;
 
   --shadow-card: none;
@@ -73,9 +73,9 @@
     --text-muted: #52525b;
     --text-faint: #71717a;
 
-    --accent: #059669;
-    --accent-dim: #047857;
-    --success: #059669;
+    --accent: #0a0a0a;
+    --accent-dim: #52525b;
+    --success: #0a0a0a;
     --gold: #3f3f46;
 
     --shadow-card: none;
@@ -1576,34 +1576,8 @@ h4 {
 }
 
 /* ============================================================
-   Motion layer: cursor glow, word split, magnetic targets
+   Motion layer: word split, magnetic targets
    ============================================================ */
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 420px;
-  height: 420px;
-  margin-left: -210px;
-  margin-top: -210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  will-change: transform;
-}
-
-.cursor-glow.is-active {
-  opacity: 1;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .cursor-glow {
-    display: none;
-  }
-}
 
 .split-word {
   display: inline-block;
